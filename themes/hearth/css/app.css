@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@plugin '@tailwindcss/forms' {
+    strategy: class;
+}
+
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../views";
+@source "../../../extensions/**/*.blade.php";
+@source "../../../extensions/Servers/Proxmox";
+@source "../../../extensions/Others/Pages";
+
+@theme {
+    /* Font Family — Hearth: Inter for UI, Bricolage Grotesque for headings (hearth.css) */
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --animate-wiggle: wiggle 1s ease-in-out infinite;
+    @keyframes wiggle {
+        0%,
+        100% {
+            transform: rotate(-20deg);
+        }
+        50% {
+            transform: rotate(20deg);
+        }
+    }
+}
+
+@theme inline {
+    /* Branding Colors */
+    --color-primary: hsl(var(--color-primary));
+    --color-secondary: hsl(var(--color-secondary));
+
+    /* Neutral Colors */
+    --color-neutral: hsl(var(--color-neutral));
+
+    /* Text Colors */
+    --color-base: hsl(var(--color-base));
+    --color-muted: hsl(var(--color-muted));
+    --color-inverted: hsl(var(--color-inverted));
+
+    /* State Colors */
+    --color-success: hsl(var(--color-success));
+    --color-error: hsl(var(--color-error));
+    --color-warning: hsl(var(--color-warning));
+    --color-inactive: hsl(var(--color-inactive));
+    --color-info: hsl(var(--color-info));
+
+    /* Background Colors */
+    --color-background: hsl(var(--color-background));
+    --color-background-secondary: hsl(var(--color-background-secondary));
+}
+
+/*
+The default border color has changed to `currentColor` in Tailwind CSS v4,
+so we've added these compatibility styles to make sure everything still
+looks the same as it did with Tailwind CSS v3.
+
+If we ever want to remove these styles, we need to add an explicit border
+color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@utility card {
+    @apply bg-background-secondary rounded-xl border border-neutral text-base;
+}
+
+@utility container {
+    @apply max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+@utility text-nowrap {
+    text-wrap: nowrap;
+}
+
+@utility text-wrap {
+    text-wrap: wrap;
+}
+
+@import "./easymde.css";
+@import "./hearth.css";
+
+::-webkit-scrollbar {
+    background: transparent;
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+    border: solid 0 rgb(0 0 0 / 0%);
+    border-right-width: 4px;
+    border-left-width: 4px;
+    -webkit-border-radius: 9px 4px;
+    -webkit-box-shadow:
+        inset 0 0 0 1px hsl(var(--color-primary)),
+        inset 0 0 0 4px hsl(var(--color-primary));
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-track-piece {
+    background: transparent;
+    margin: 4px 0;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+    border-right-width: 0;
+    border-left-width: 0;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+    -webkit-border-radius: 4px 9px;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ==========================================================================
+   Hearth × Paymenter integration bits — nav dropdown, burger, mobile drawer,
+   auth menu, anchor targets. Token-driven; only classes the concept didn't
+   ship (Paymenter adds dynamic nav/auth the marketing concept never had).
+   ========================================================================== */
+
+a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-deploy {
+    padding: 11px 20px;
+    font-size: 14.5px;
+}
+
+/* dropdown trigger (nav groups with children) */
+.nav-drop-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.nav-drop-trigger:hover {
+    color: var(--ink);
+}
+
+/* floating panel — shared by nav dropdown + auth menu */
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 80;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+}
+
+.dark .nav-dropdown {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+.nav-dropdown a {
+    padding: 9px 12px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+}
+
+.nav-dropdown a:hover {
+    background: var(--tint);
+    color: var(--ink);
+}
+
+/* auth avatar trigger + menu */
+.auth-trigger {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ghost);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.auth-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.auth-dropdown {
+    left: auto;
+    right: 0;
+}
+
+.auth-id {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 6px;
+}
+
+.auth-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.auth-email {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    word-break: break-all;
+}
+
+/* burger (mobile only) */
+.burger {
+    display: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ghost);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+.burger:hover {
+    color: var(--ink);
+    border-color: var(--ink-3);
+}
+
+/* mobile drawer */
+.drawer {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .navlinks {
+        display: none;
+    }
+
+    .burger {
+        display: grid;
+    }
+
+    .drawer {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        z-index: 70;
+        background: var(--nav-bg);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 20px 20px;
+    }
+
+    .drawer-links {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .drawer-links a {
+        padding: 11px 4px;
+        font-size: 15.5px;
+        font-weight: 500;
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+    }
+
+    .drawer-links a.drawer-child {
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--ink-2);
+        font-weight: 400;
+    }
+
+    .drawer-group {
+        padding: 14px 4px 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+    }
+
+    .drawer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+        align-items: flex-start;
+    }
+}
+
+/* category image inside a tile icon */
+.game-ico img {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* powered-by link in the footer bottom bar */
+.powered {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .55);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.powered:hover {
+    color: rgba(255, 255, 255, .85);
+}
+
+/* anchor scroll offset for sticky nav */
+[id] {
+    scroll-margin-top: 120px;
+}

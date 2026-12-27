@@ -1,0 +1,29 @@
+{
+  "themes/hearth/css/app.css": {
+    "file": "assets/app-CdWELAIv.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "themes/hearth/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/bricolage-grotesque-400-X4zQ_P2z.woff2",
+      "assets/inter-100-B-_oQOMI.woff2"
+    ]
+  },
+  "themes/hearth/js/app.js": {
+    "file": "assets/app-CJ8RaD8s.js",
+    "name": "app",
+    "src": "themes/hearth/js/app.js",
+    "isEntry": true
+  },
+  "themes/hearth/resources/fonts/bricolage-grotesque-400.woff2": {
+    "file": "assets/bricolage-grotesque-400-X4zQ_P2z.woff2",
+    "src": "themes/hearth/resources/fonts/bricolage-grotesque-400.woff2"
+  },
+  "themes/hearth/resources/fonts/inter-100.woff2": {
+    "file": "assets/inter-100-B-_oQOMI.woff2",
+    "src": "themes/hearth/resources/fonts/inter-100.woff2"
+  }
+}
