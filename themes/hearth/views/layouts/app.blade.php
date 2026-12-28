@@ -70,9 +70,7 @@
             </main>
             <x-notification />
             <x-confirmation />
-            <div class="flex">
-                <x-navigation.footer />
-            </div>
+            <x-navigation.footer />
         </div>
         <x-impersonating />
     </div>
