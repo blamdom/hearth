@@ -216,3 +216,23 @@
   main .pp-wrap h2{border-bottom-color:var(--line)}
   main .pp-wrap .pp-list li::before{color:var(--ink-3)}
   main .pp-wrap a{color:var(--accent-text)}
+  /* ── Legal-doc format (.blamdom-legal-wrapper) — first-class theme support ──
+     Paste the markup (nav.blamdom-legal-nav + h2 + .last-updated + sections)
+     into a Pages-module page or an HTML block; the theme supplies all styling
+     via Hearth tokens, so light AND dark mode are correct with zero per-page
+     CSS. Delete any hand-pasted --bd-* islands from those pages when deploying. */
+  main .blamdom-legal-wrapper{max-width:780px;margin:0 auto;color:var(--ink-2);font-size:15.5px;line-height:1.75}
+  main .blamdom-legal-wrapper h1,main .blamdom-legal-wrapper h2{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:6px 0 2px}
+  main .blamdom-legal-wrapper h3{font-size:1.15rem;font-weight:600;color:var(--ink);margin:34px 0 10px}
+  main .blamdom-legal-wrapper h4{font-size:.95rem;font-weight:600;color:var(--ink);margin:22px 0 8px}
+  main .blamdom-legal-wrapper .last-updated{display:inline-block;font-size:13px;color:var(--ink-3);margin:0 0 18px}
+  main .blamdom-legal-wrapper p{margin:12px 0}
+  main .blamdom-legal-wrapper ul,main .blamdom-legal-wrapper ol{margin:12px 0 16px;padding-left:22px}
+  main .blamdom-legal-wrapper li{margin:6px 0}
+  main .blamdom-legal-wrapper strong{color:var(--ink);font-weight:600}
+  main .blamdom-legal-wrapper :is(p,li) a{color:var(--accent-text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+  main .blamdom-legal-wrapper :is(p,li) a:hover{text-decoration-color:currentColor}
+  main .blamdom-legal-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+  main .blamdom-legal-nav a{padding:7px 14px;border:1px solid var(--line);border-radius:var(--r-pill);font-size:13px;font-weight:500;color:var(--ink-2);transition:border-color .15s ease,color .15s ease,background-color .15s ease}
+  main .blamdom-legal-nav a:hover{border-color:var(--line-2);color:var(--ink)}
+  main .blamdom-legal-nav a.active{background:var(--ink);border-color:var(--ink);color:hsl(var(--color-background,40 23% 97%))}
