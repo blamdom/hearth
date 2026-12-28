@@ -1,5 +1,6 @@
 @php($s = $settings)
-@if (!empty($s['html']))
+@php($body = $s['embed_html'] ?? $s['html'] ?? '') {{-- legacy 'html' key pre-v1.1.1 --}}
+@if ($body !== '')
 <section class="hb-embed">
     <style>
         .hb-embed { padding: 40px 24px; background: hsl(var(--color-background, 40 23% 97%)); }
@@ -8,7 +9,7 @@
     </style>
     <div class="hb-embed-inner">
         {{-- Admin-only snippet, rendered as-is (see Blocks\Embed::fields() warning). --}}
-        {!! $s['html'] !!}
+        {!! $body !!}
     </div>
 </section>
 @endif

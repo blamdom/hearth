@@ -28,7 +28,7 @@ class Html extends BlockType
     {
         return [
             [
-                'name' => 'html',
+                'name' => 'html_code',
                 'label' => 'HTML content',
                 'type' => 'textarea',
                 'description' => 'Raw HTML for this section (admin-only). Rendered as-is — only trusted administrators should edit this field. Use the container option below to control width.',

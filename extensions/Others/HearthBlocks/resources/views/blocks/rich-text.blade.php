@@ -1,5 +1,6 @@
 @php($s = $settings)
-@if (!empty($s['html']))
+@php($body = $s['rich_html'] ?? $s['html'] ?? '') {{-- legacy 'html' key pre-v1.1.1 --}}
+@if ($body !== '')
 <section class="hb-richtext">
     <style>
         .hb-richtext { padding: 56px 24px; background: hsl(var(--color-background, 40 23% 97%)); }
@@ -17,7 +18,7 @@
         .hb-richtext-inner img { max-width: 100%; border-radius: 12px; }
     </style>
     <div class="hb-richtext-inner">
-        {!! $s['html'] !!}
+        {!! $body !!}
     </div>
 </section>
 @endif

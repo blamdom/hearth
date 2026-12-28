@@ -1,5 +1,6 @@
 @php($s = $settings)
-@if (!empty($s['html']))
+@php($body = $s['html_code'] ?? $s['html'] ?? '') {{-- legacy 'html' key pre-v1.1.1 --}}
+@if ($body !== '')
     @php($container = in_array($s['container'] ?? '', ['content', 'wide', 'full'], true) ? $s['container'] : 'wide')
     <section class="hb-html hb-html-{{ $container }}">
         <style>
@@ -16,7 +17,7 @@
         </style>
         <div class="hb-html-inner">
             {{-- Admin-only raw HTML, rendered as-is (see Blocks\Html::fields() warning). --}}
-            {!! $s['html'] !!}
+            {!! $body !!}
         </div>
     </section>
 @endif

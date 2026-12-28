@@ -15,7 +15,7 @@ use Paymenter\Extensions\Others\HearthBlocks\Models\HearthPage;
 #[ExtensionMeta(
     name: 'HearthBlocks',
     description: 'WordPress-style page & block editor — build pages from configurable blocks (hero, stats, live game catalog, live pricing, features, FAQ, CTA, rich text, embed).',
-    version: '1.1.0',
+    version: '1.1.1',
     author: 'Blamdom',
 )]
 class HearthBlocks extends Extension

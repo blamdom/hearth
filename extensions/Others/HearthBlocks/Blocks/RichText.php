@@ -28,8 +28,8 @@ class RichText extends BlockType
     {
         return [
             [
-                'name' => 'html',
-                'label' => 'HTML content',
+                'name' => 'rich_html',
+                'label' => 'Content (rich text)',
                 'type' => 'textarea',
                 'component' => 'rich_editor',
                 'description' => 'Admin-only rich text. Raw HTML is rendered as-is — only trusted administrators should edit this field.',

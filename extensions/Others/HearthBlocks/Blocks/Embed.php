@@ -28,7 +28,7 @@ class Embed extends BlockType
     {
         return [
             [
-                'name' => 'html',
+                'name' => 'embed_html',
                 'label' => 'Embed code',
                 'type' => 'textarea',
                 'description' => 'iframe / script snippet (admin-only). Rendered as-is — only trusted administrators should edit this field.',
