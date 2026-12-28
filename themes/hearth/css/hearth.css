@@ -88,7 +88,7 @@
 
   /* game catalog — flat icon tiles, small color pops, catalog grid (content, not feature-cards) */
   .games{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
   .game{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;transition:transform .2s ease,border-color .2s ease}
   .game:hover{transform:translateY(-2px);border-color:var(--line-2)}
   .game-ico{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px}
@@ -97,7 +97,8 @@
   .game-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
   .game .price{font-size:13px;color:var(--ink-2)}
   .game .price b{font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;color:var(--ink)}
-  .game .view{font-size:13.5px;font-weight:600;color:var(--accent-text)}
+  .game .view{font-size:13.5px;font-weight:600;color:var(--accent-text);display:inline-flex;align-items:center;gap:4px}
+  .game .view svg{flex:none}
   .game .view:hover{text-decoration:underline}
   .games-note{margin-top:32px;text-align:center;font-size:14.5px;color:var(--ink-2)}
   .games-note a{color:var(--accent-text);font-weight:600}
@@ -177,8 +178,11 @@
     .plan-grid,.steps .wrap{grid-template-columns:1fr;max-width:480px;margin:0 auto}
     .stats .wrap{grid-template-columns:repeat(2,1fr)}
     .foot-grid{grid-template-columns:1fr 1fr}
-    .navlinks{display:none}
     section{padding:72px 0}
+  }
+  @media(max-width:1023px){
+    /* burger/drawer owns nav below lg (app.css media block matches) */
+    .navlinks{display:none}
   }
   @media(max-width:620px){
     .game-grid{grid-template-columns:1fr}
@@ -189,3 +193,21 @@
     *{transition:none!important;animation:none!important}
     html{scroll-behavior:auto}
   }
+
+  /* focus visibility — hearth.css strips link colors/decorations, so the UA
+     outline must be replaced with a token ring; lighter ring on the dark bands */
+  :where(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .cta :where(a,button,summary):focus-visible,footer :where(a,button,summary):focus-visible{outline-color:#fff}
+
+  /* Support band banding rule (was inline style on the section) */
+  .support{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* Production legal-page content ships its own dark stylesheet (.pp-wrap:
+     #fff headings, #d1d1d1 body) which ghosts on the paper theme. Scope beat:
+     main .pp-wrap (0-2-x) > .pp-wrap (0-1-x). Dark mode stays correct because
+     --ink inverts with the palette. */
+  main .pp-wrap{color:var(--ink-2)}
+  main .pp-wrap h1,main .pp-wrap h2,main .pp-wrap strong{color:var(--ink)}
+  main .pp-wrap h2{border-bottom-color:var(--line)}
+  main .pp-wrap .pp-list li::before{color:var(--ink-3)}
+  main .pp-wrap a{color:var(--accent-text)}

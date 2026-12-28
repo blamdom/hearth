@@ -6,6 +6,7 @@ use App\Attributes\ExtensionMeta;
 use App\Classes\Extension\Extension;
 use App\Helpers\ExtensionHelper;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Livewire\Livewire;
 use Paymenter\Extensions\Others\HearthBlocks\Livewire\Pages\Show;
@@ -14,7 +15,7 @@ use Paymenter\Extensions\Others\HearthBlocks\Models\HearthPage;
 #[ExtensionMeta(
     name: 'HearthBlocks',
     description: 'WordPress-style page & block editor — build pages from configurable blocks (hero, stats, live game catalog, live pricing, features, FAQ, CTA, rich text, embed).',
-    version: '1.0.3',
+    version: '1.1.0',
     author: 'Blamdom',
 )]
 class HearthBlocks extends Extension
@@ -33,6 +34,10 @@ class HearthBlocks extends Extension
     {
         require __DIR__ . '/routes/web.php';
         View::addNamespace('hearthblocks', __DIR__ . '/resources/views');
+
+        // Raw-HTML blocks make page editing a privileged act — enforce the
+        // registered permissions (see Policies/HearthPagePolicy).
+        Gate::policy(HearthPage::class, Policies\HearthPagePolicy::class);
 
         Livewire::component('hearthblocks.show', Show::class);
 

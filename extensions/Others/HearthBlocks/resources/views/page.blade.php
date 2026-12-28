@@ -37,7 +37,11 @@
     @endif
 
     @foreach ($blocks as $block)
-        {!! \Paymenter\Extensions\Others\HearthBlocks\Blocks\BlockRegistry::renderView($block) !!}
+        {{-- stale/unknown type (removed block, restored backup) renders nothing
+             instead of 500ing the whole page (make() throws) --}}
+        @if (\Paymenter\Extensions\Others\HearthBlocks\Blocks\BlockRegistry::has($block->type))
+            {!! \Paymenter\Extensions\Others\HearthBlocks\Blocks\BlockRegistry::renderView($block) !!}
+        @endif
     @endforeach
 
     @if ($blocks->isEmpty())

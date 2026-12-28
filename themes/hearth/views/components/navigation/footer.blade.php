@@ -24,14 +24,16 @@
                     @else
                     <x-logo class="h-7" />
                     @endif
+                    @if(theme('logo_display', 'logo-and-name') != 'logo-only')
                     {{ config('app.name') }}
+                    @endif
                 </a>
                 <p>Dedicated game server hosting on hardware we own and operate. Built by gamers who got tired of waiting for a console to load.</p>
             </div>
             <div class="foot-col">
                 <h4>Games</h4>
                 @foreach(array_slice($footerCats, 0, 4) as $cat)
-                <a href="{{ $cat['url'] }}" wire:navigate>{{ $cat['name'] }}</a>
+                <a href="{{ $cat['url'] ?? '#' }}" wire:navigate>{{ $cat['name'] }}</a>
                 @endforeach
                 <a href="{{ route('home') }}#games" wire:navigate>All games</a>
             </div>

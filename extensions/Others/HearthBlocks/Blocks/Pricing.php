@@ -48,14 +48,19 @@ class Pricing extends BlockType
      */
     public function data(array $settings): array
     {
-        $query = Plan::query()->with('prices');
+        $query = Plan::query()->with(['prices', 'priceable']);
 
         if (! empty($settings['product_id'])) {
             $query->where('priceable_type', Product::class)
                 ->where('priceable_id', $settings['product_id']);
         }
 
-        $plans = $query->orderBy('sort')->get();
+        // Never leak plans of hidden products onto public pages (the catalog
+        // block and core Navigation both respect hidden=false).
+        $plans = $query->orderBy('sort')->get()
+            ->reject(fn (Plan $plan) => $plan->priceable_type === Product::class
+                && (!$plan->priceable || $plan->priceable->hidden))
+            ->values();
 
         return ['plans' => $plans];
     }

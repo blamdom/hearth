@@ -24,6 +24,7 @@ class BlockRegistry
             Faq::class,
             Cta::class,
             RichText::class,
+            Html::class,
             Embed::class,
             Testimonials::class,
             Gallery::class,

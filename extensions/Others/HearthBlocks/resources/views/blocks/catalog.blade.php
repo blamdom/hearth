@@ -46,7 +46,7 @@
                         </div>
                         <div class="hb-game-name">{{ $category->name }}</div>
                         @if ($category->description)
-                            <div class="hb-game-desc">{{ Str::limit($category->description, 90) }}</div>
+                            <div class="hb-game-desc">{{ Str::limit(strip_tags($category->description), 90) }}</div>
                         @endif
                         <div class="hb-game-cta">{{ $s['cta_label'] ?? 'View plans' }} →</div>
                     </a>

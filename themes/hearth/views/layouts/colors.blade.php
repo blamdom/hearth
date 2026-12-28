@@ -31,6 +31,8 @@
         /* Background Colors (Light) */
         --color-background: {{ $t('background', 'hsl(40, 23%, 97%)') }};
         --color-background-secondary: {{ $t('background-secondary', 'hsl(43, 23%, 94%)') }};
+        /* bare triplet for block views' hsl(var(--color-card, …)) cards */
+        --color-card: {{ $t('card', 'hsl(0, 0%, 100%)') }};
 
         /* Hearth design tokens (full colors) — consumed by css/hearth.css */
         --bg: hsl({{ $t('background', 'hsl(40, 23%, 97%)') }});
@@ -38,7 +40,7 @@
         --card: hsl({{ $t('card', 'hsl(0, 0%, 100%)') }});
         --ink: hsl({{ $t('base', 'hsl(220, 6%, 10%)') }});
         --ink-2: hsl({{ $t('muted', 'hsl(218, 4%, 45%)') }});
-        --ink-3: #9A9DA3;
+        --ink-3: #6E7176; /* ≥4.5:1 on white/paper/tint (was #9A9DA3 at ~2.5:1) */
         --line: hsl({{ $t('neutral', 'hsl(36, 9%, 90%)') }});
         --line-2: #DAD7D2;
         --accent: hsl({{ $t('primary', 'hsl(224, 76%, 48%)') }});
@@ -83,6 +85,7 @@
         /* Background Colors (Dark) */
         --color-background: {{ $t('dark-background', 'hsl(30, 6%, 7%)') }};
         --color-background-secondary: {{ $t('dark-background-secondary', 'hsl(30, 8%, 9%)') }};
+        --color-card: {{ $t('dark-card', 'hsl(30, 6%, 13%)') }};
 
         /* Hearth design tokens (Dark) */
         --bg: hsl({{ $t('dark-background', 'hsl(30, 6%, 7%)') }});

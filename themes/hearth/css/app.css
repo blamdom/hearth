@@ -9,6 +9,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source "../views";
+@source "../../default/views";
+@source "../scan";
 @source "../../../extensions/**/*.blade.php";
 @source "../../../extensions/Servers/Proxmox";
 @source "../../../extensions/Others/Pages";
@@ -272,7 +274,11 @@ a.btn {
     display: none;
 }
 
-@media (max-width: 767px) {
+/* Nav collapse: the burger/drawer takes over at the same breakpoint where
+   hearth.css hides .navlinks (1023px = below lg, matching the auth menu's
+   hidden lg:block). Mismatched 767/1000 breakpoints left 768–1000px with
+   no nav at all. */
+@media (max-width: 1023px) {
     .navlinks {
         display: none;
     }
@@ -353,7 +359,8 @@ a.btn {
     color: rgba(255, 255, 255, .85);
 }
 
-/* anchor scroll offset for sticky nav */
-[id] {
+/* anchor scroll offset for sticky nav — scoped so Livewire-wired ids on
+   dashboard/checkout don't inherit a marketing-page scroll margin */
+main section[id], main article [id], .blog-ui [id] {
     scroll-margin-top: 120px;
 }
