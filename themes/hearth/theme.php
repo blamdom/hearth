@@ -5,7 +5,7 @@ return [
     'name' => 'Hearth',
     'author' => 'Blamdom',
     'url' => 'https://blamdom.com',
-    'version' => '1.0.4',
+    'version' => '1.0.5',
     'paymenter' => '>=1.6',
 
     /*
@@ -56,6 +56,42 @@ return [
             'label' => 'Home Page Text',
             'type' => 'markdown',
             'default' => 'Welcome to Paymenter!',
+        ],
+        // Site links — footer, top bar, support cards. Empty value = link hidden.
+        [
+            'name' => 'discord_url',
+            'label' => 'Discord Invite URL',
+            'type' => 'textarea',
+            'default' => '',
+            'description' => 'Powers the top-bar "Discord support" link and the "Discord community" support card. Empty hides both.',
+        ],
+        [
+            'name' => 'status_url',
+            'label' => 'Status Page URL',
+            'type' => 'textarea',
+            'default' => '',
+            'description' => 'Powers "Node status" (top bar), "System status" (support card) and "Status page" (footer). Empty hides them.',
+        ],
+        [
+            'name' => 'kb_url',
+            'label' => 'Knowledge Base URL',
+            'type' => 'textarea',
+            'default' => '',
+            'description' => 'Powers the "Knowledge base" links (top bar and support card). Empty hides them.',
+        ],
+        [
+            'name' => 'contact_url',
+            'label' => 'Contact / Support URL',
+            'type' => 'textarea',
+            'default' => '',
+            'description' => 'Powers "Talk to support" (home CTA) and "Tell us" (game catalog). Empty hides them.',
+        ],
+        [
+            'name' => 'about_url',
+            'label' => 'About Page URL',
+            'type' => 'textarea',
+            'default' => '',
+            'description' => 'Footer "About" link. Empty hides it.',
         ],
         [
             'name' => 'custom_css',

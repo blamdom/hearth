@@ -39,19 +39,23 @@
                 <h4>Hosting</h4>
                 <a href="{{ route('home') }}#why" wire:navigate>Network</a>
                 <a href="{{ route('home') }}" wire:navigate>Store</a>
-                <a href="#">Status page</a>
+                @if(theme('status_url'))
+                <a href="{{ theme('status_url') }}">Status page</a>
+                @endif
             </div>
             <div class="foot-col">
                 <h4>Company</h4>
-                <a href="#">About</a>
-                <a href="#">Blog</a>
+                @if(theme('about_url'))
+                <a href="{{ theme('about_url') }}">About</a>
+                @endif
+                <a href="/blog">Blog</a>
                 <a href="{{ route('login') }}" wire:navigate>Client area</a>
             </div>
             <div class="foot-col">
                 <h4>Legal</h4>
-                <a href="#">Terms</a>
-                <a href="#">Privacy</a>
-                <a href="#">Refunds</a>
+                <a href="/Terms-Of-Service">Terms</a>
+                <a href="/Privacy-Policy">Privacy</a>
+                <a href="/Refund-Policy">Refunds</a>
             </div>
         </div>
         <div class="foot-bottom">

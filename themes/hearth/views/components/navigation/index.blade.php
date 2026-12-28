@@ -9,9 +9,15 @@
     <div class="wrap">
         <span><span class="dot"></span>All systems operational</span>
         <div class="util-right">
-            <a href="#">Node status</a>
-            <a href="#">Knowledge base</a>
-            <a href="#">Discord support</a>
+            @if(theme('status_url'))
+            <a href="{{ theme('status_url') }}">Node status</a>
+            @endif
+            @if(theme('kb_url'))
+            <a href="{{ theme('kb_url') }}">Knowledge base</a>
+            @endif
+            @if(theme('discord_url'))
+            <a href="{{ theme('discord_url') }}">Discord support</a>
+            @endif
         </div>
     </div>
 </div>

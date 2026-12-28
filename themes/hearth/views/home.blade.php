@@ -114,7 +114,11 @@
             <p class="games-note">The catalog is being stocked — check back shortly.</p>
             @endforelse
         </div>
-        <p class="games-note">Don't see your game? <a href="#">Tell us</a> — popular titles get added every month.</p>
+        @if(theme('contact_url'))
+        <p class="games-note">Don't see your game? <a href="{{ theme('contact_url') }}">Tell us</a> — popular titles get added every month.</p>
+        @else
+        <p class="games-note">Don't see your game? Popular titles get added every month.</p>
+        @endif
     </div>
 </section>
 
@@ -182,21 +186,27 @@
             <p>Not a ticket void. Not a chatbot loop. When your server dies mid-raid, there's a person on the other end who can actually fix it — day or night, weekends included.</p>
         </div>
         <div class="sup-links">
-            <a class="sup-link" href="#">
+            @if(theme('discord_url'))
+            <a class="sup-link" href="{{ theme('discord_url') }}">
                 <div class="ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
                 <div><h3>Discord community</h3><p>Where most fixes happen, fast</p></div>
                 <span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
-            <a class="sup-link" href="#">
+            @endif
+            @if(theme('kb_url'))
+            <a class="sup-link" href="{{ theme('kb_url') }}">
                 <div class="ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13v11h-13z" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 7.5h13M7 4.5v3" stroke="currentColor" stroke-width="1.5"/></svg></div>
                 <div><h3>Knowledge base</h3><p>Guides for every game we host</p></div>
                 <span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
-            <a class="sup-link" href="#">
+            @endif
+            @if(theme('status_url'))
+            <a class="sup-link" href="{{ theme('status_url') }}">
                 <div class="ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h13M10 3.2c-2 2-3 4.3-3 6.8s1 4.8 3 6.8c2-2 3-4.3 3-6.8s-1-4.8-3-6.8z" stroke="currentColor" stroke-width="1.5"/></svg></div>
                 <div><h3>System status</h3><p>Live uptime, incidents, maintenance</p></div>
                 <span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
+            @endif
         </div>
     </div>
 </section>
@@ -212,7 +222,9 @@
             @else
             <a class="btn btn-primary" href="{{ route('register') }}" wire:navigate>Deploy a server</a>
             @endif
-            <a class="btn btn-outline-light" href="#">Talk to support</a>
+            @if(theme('contact_url'))
+            <a class="btn btn-outline-light" href="{{ theme('contact_url') }}">Talk to support</a>
+            @endif
         </div>
         <div class="statusline"><i></i>All systems operational · 99.9% uptime this month</div>
     </div>
