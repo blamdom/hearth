@@ -18,6 +18,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Paymenter\Extensions\Others\HearthBlocks\Admin\BlockForm;
+use Paymenter\Extensions\Others\HearthBlocks\Blocks\BlockRegistry;
 use Paymenter\Extensions\Others\HearthBlocks\Admin\Resources\HearthPageResource\Pages\CreatePage;
 use Paymenter\Extensions\Others\HearthBlocks\Admin\Resources\HearthPageResource\Pages\EditPage;
 use Paymenter\Extensions\Others\HearthBlocks\Admin\Resources\HearthPageResource\Pages\ListPages;
@@ -83,6 +84,9 @@ class HearthPageResource extends Resource
                     ->label('Blocks')
                     ->helperText('Add, edit, reorder and remove page sections. Each block type shows its own fields.')
                     ->schema(BlockForm::schema())
+                    ->itemLabel(fn (array $state) => collect(BlockRegistry::all())
+                        ->map(fn ($blockType) => $blockType->label())
+                        ->get($state['type'] ?? '', 'Block'))
                     ->reorderable()
                     ->collapsible()
                     ->cloneable()
