@@ -94,8 +94,8 @@
         --ink: hsl({{ $t('dark-base', 'hsl(40, 19%, 94%)') }});
         --ink-2: hsl({{ $t('dark-muted', 'hsl(38, 7%, 69%)') }});
         --ink-3: #8D8981;
-        --line: hsl({{ $t('dark-neutral', 'hsl(34, 8%, 18%)') }});
-        --line-2: #403C37;
+        --line: hsl({{ $t('dark-neutral', 'hsl(34, 8%, 22%)') }});
+        --line-2: #4A4640;
         --accent: hsl({{ $t('dark-primary', 'hsl(224, 76%, 48%)') }});
         --accent-deep: hsl({{ $t('dark-accent-deep', 'hsl(226, 71%, 40%)') }});
         --accent-text: #7BA4F7;
