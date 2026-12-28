@@ -5,7 +5,7 @@ return [
     'name' => 'Hearth',
     'author' => 'Blamdom',
     'url' => 'https://blamdom.com',
-    'version' => '1.0.5',
+    'version' => '1.0.6',
     'paymenter' => '>=1.6',
 
     /*
@@ -51,12 +51,9 @@ return [
             ],
             'default' => 'logo-and-name',
         ],
-        [
-            'name' => 'home_page_text',
-            'label' => 'Home Page Text',
-            'type' => 'markdown',
-            'default' => 'Welcome to Paymenter!',
-        ],
+        // home_page_text intentionally absent: this home is a curated marketing
+        // layout and does not render the setting — an editable-but-ignored
+        // control is worse than none (v1.0.6 QC).
         // Site links — footer, top bar, support cards. Empty value = link hidden.
         [
             'name' => 'discord_url',

@@ -4,6 +4,7 @@ namespace Paymenter\Extensions\Others\HearthBlocks\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Paymenter\Extensions\Others\HearthBlocks\Blocks\BlockRegistry;
 
 class HearthPage extends Model
@@ -69,7 +70,9 @@ class HearthPage extends Model
         $saved = parent::save($options);
 
         if ($saved && $this->pendingBlocks !== null) {
-            $this->syncBlocks($this->pendingBlocks);
+            // Full-replace must be atomic: a mid-loop failure otherwise leaves
+            // a published page with zero/partial blocks live on the site.
+            DB::transaction(fn () => $this->syncBlocks($this->pendingBlocks));
             $this->pendingBlocks = null;
             $this->unsetRelation('blocks');
         }

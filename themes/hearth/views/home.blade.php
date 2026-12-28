@@ -226,7 +226,11 @@
             <a class="btn btn-outline-light" href="{{ theme('contact_url') }}">Talk to support</a>
             @endif
         </div>
-        <div class="statusline"><i></i>All systems operational · 99.9% uptime this month</div>
+        {{-- honest status row: no fabricated uptime numbers (BlockType::data()
+             rule applies to theme copy too); only a live link when configured --}}
+        @if(theme('status_url'))
+        <div class="statusline"><i></i><a href="{{ theme('status_url') }}" style="color:inherit">Live server status</a></div>
+        @endif
     </div>
 </section>
 

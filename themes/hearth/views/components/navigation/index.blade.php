@@ -7,7 +7,13 @@
 {{-- utility bar — quiet status strip (concept copy; wire real URLs in Phase 2 blocks) --}}
 <div class="util">
     <div class="wrap">
-        <span><span class="dot"></span>All systems operational</span>
+        <span>
+            @if(theme('status_url'))
+            <a href="{{ theme('status_url') }}"><span class="dot"></span>Live server status</a>
+            @else
+            Hosting by {{ config('app.name') }}
+            @endif
+        </span>
         <div class="util-right">
             @if(theme('status_url'))
             <a href="{{ theme('status_url') }}">Node status</a>
@@ -41,14 +47,14 @@
         <div class="navlinks">
             @foreach ($navLinks as $nav)
                 @if (isset($nav['children']) && count($nav['children']) > 0)
-                <div class="relative" x-data="{ open: false }" @click.outside="open = false">
-                    <button type="button" class="nav-drop-trigger" @click="open = !open">
+                <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keyup.escape.window="open = false">
+                    <button type="button" class="nav-drop-trigger" @click="open = !open" aria-haspopup="true" :aria-expanded="open">
                         {{ $nav['name'] }}
                         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
                     <div class="nav-dropdown" x-show="open" x-cloak x-transition.origin.top.left>
                         @foreach ($nav['children'] as $child)
-                        <a href="{{ $child['url'] }}" wire:navigate>{{ $child['name'] }}</a>
+                        <a href="{{ $child['url'] ?? '#' }}" wire:navigate>{{ $child['name'] }}</a>
                         @endforeach
                     </div>
                 </div>
@@ -116,6 +122,12 @@
             <div class="auth-id">
                 <span class="auth-name">{{ auth()->user()->name }}</span>
                 <span class="auth-email">{{ auth()->user()->email }}</span>
+            </div>
+            {{-- desktop auth menu is hidden below lg; drawer carries account links --}}
+            <div class="drawer-links">
+                @foreach (\App\Classes\Navigation::getAccountDropdownLinks() as $nav)
+                <a href="{{ $nav['url'] ?? '#' }}" wire:navigate @click="drawerOpen = false">{{ $nav['name'] }}</a>
+                @endforeach
             </div>
             <livewire:auth.logout />
             @else

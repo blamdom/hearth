@@ -70,3 +70,25 @@ No core Paymenter files are modified by either component.
 - Rich-text/embed blocks render raw HTML as entered — restrict editing to trusted administrators.
 - Permissions (`admin.hearthblocks.*`) are registered but the Filament panel's admin-role gate does the actual locking in v1.
 - No drag-and-drop canvas; the editor is a structured repeater (add/edit/reorder/clone/remove).
+
+
+## v1.0.6 — QC release (build notes)
+
+- **Asset rebuild required.** This release changes `css/app.css` Tailwind
+  sources; the bundled `public/hearth/` assets were rebuilt with
+  `node vite.js hearth` and are included. If you build from source, run the
+  same command after `npm install`.
+- **`themes/hearth/scan/` is part of the build.** It is a Tailwind `@source`
+  token scan for pages whose Blade source lives elsewhere (blog marketplace
+  extension, legal pages). Do not delete it, or those pages lose their
+  layout utilities.
+- **HearthBlocks 1.1.0** (new "HTML" block type, permission policy, block
+  sync transaction). Upgrade by uploading `hearthblocks-v1.1.0.zip` via
+  Admin → Extensions → Upload (extension-only zip, class at root).
+  Existing pages/blocks are untouched; no migration needed.
+- After deploying: `php artisan optimize:clear` (or `view:clear`) and a hard
+  browser refresh (asset hashes changed).
+- New optional theme settings: "Site links" group — Discord / status / KB /
+  contact / about URLs. Empty = the corresponding links hide themselves.
+  Set `status_url` to restore the status indicator in the top bar and
+  closing CTA (fabricated uptime claims were removed in this version).
