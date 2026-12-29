@@ -1,6 +1,6 @@
 {
   "themes/hearth/css/app.css": {
-    "file": "assets/app-CQbeasqQ.css",
+    "file": "assets/app-BZiGBEiv.css",
     "name": "app",
     "names": [
       "app.css"
@@ -17,6 +17,15 @@
     "name": "app",
     "src": "themes/hearth/js/app.js",
     "isEntry": true
+  },
+  "themes/hearth/js/easymde-entry.js": {
+    "file": "assets/easymde-entry-CcKOciZo.js",
+    "name": "easymde-entry",
+    "src": "themes/hearth/js/easymde-entry.js",
+    "isEntry": true,
+    "css": [
+      "assets/easymde-entry-u1uPtOLD.css"
+    ]
   },
   "themes/hearth/resources/fonts/bricolage-grotesque-400.woff2": {
     "file": "assets/bricolage-grotesque-400-X4zQ_P2z.woff2",

@@ -8,6 +8,7 @@ export default defineConfig({
             input: [
                 'themes/hearth/css/app.css',
                 'themes/hearth/js/app.js',
+                'themes/hearth/js/easymde-entry.js',
             ],
             refresh: true,
             buildDirectory: 'hearth/',

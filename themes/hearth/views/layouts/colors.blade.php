@@ -3,6 +3,29 @@
     // — same pipeline as themes/default, so the admin color picker format just works.
     $norm = fn($v) => str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', (string)$v));
     $t = fn($key, $default) => $norm(theme($key, $default));
+
+    // Primary shade ramp (100-900) derived from the configured primary HSL.
+    // Inherited default-theme views use bg-primary-800 / text-primary-100 etc.;
+    // without these tokens those classes never compile and those pages render
+    // unstyled. Light shades lighten L (and soften S), dark shades darken L.
+    $mkShades = function ($triplet) {
+        $parts = preg_split('/\s+/', trim((string)$triplet));
+        $h = $parts[0] ?? '224';
+        $s = (float)rtrim($parts[1] ?? '76%', '%');
+        $l = (float)rtrim($parts[2] ?? '48%', '%');
+        $delta = ['100' => 38, '200' => 30, '300' => 22, '400' => 14, '500' => 7,
+                  '600' => 0, '700' => -8, '800' => -16, '900' => -24];
+        $out = [];
+        foreach ($delta as $shade => $d) {
+            $nl = max(4, min(96, $l + $d));
+            $ns = $d > 0 ? max(18, $s * 0.85) : $s;
+            $out[$shade] = sprintf('%s %.1f%% %.1f%%', $h, $ns, $nl);
+        }
+
+        return $out;
+    };
+    $lightShades = $mkShades($t('primary', 'hsl(224, 76%, 48%)'));
+    $darkShades = $mkShades($t('dark-primary', 'hsl(224, 76%, 48%)'));
 @endphp
 <style>
     :root {
@@ -12,6 +35,17 @@
            inherited Tailwind views via @theme inline in css/app.css */
         --color-primary: {{ $t('primary', 'hsl(224, 76%, 48%)') }};
         --color-secondary: {{ $t('secondary', 'hsl(237, 33%, 60%)') }};
+        /* Primary shade ramp — inherited default-theme views (auth wrapper,
+           modals, pagination) use these; kept in sync with the brand primary */
+        --color-primary-100: {{ $lightShades['100'] }};
+        --color-primary-200: {{ $lightShades['200'] }};
+        --color-primary-300: {{ $lightShades['300'] }};
+        --color-primary-400: {{ $lightShades['400'] }};
+        --color-primary-500: {{ $lightShades['500'] }};
+        --color-primary-600: {{ $lightShades['600'] }};
+        --color-primary-700: {{ $lightShades['700'] }};
+        --color-primary-800: {{ $lightShades['800'] }};
+        --color-primary-900: {{ $lightShades['900'] }};
 
         /* Neutral Colors - Borders, Accents... (Light) */
         --color-neutral: {{ $t('neutral', 'hsl(36, 9%, 90%)') }};
@@ -73,6 +107,16 @@
         /* Branding Colors (Dark) */
         --color-primary: {{ $t('dark-primary', 'hsl(224, 76%, 48%)') }};
         --color-secondary: {{ $t('dark-secondary', 'hsl(229, 100%, 64%)') }};
+        /* Primary shade ramp (Dark) */
+        --color-primary-100: {{ $darkShades['100'] }};
+        --color-primary-200: {{ $darkShades['200'] }};
+        --color-primary-300: {{ $darkShades['300'] }};
+        --color-primary-400: {{ $darkShades['400'] }};
+        --color-primary-500: {{ $darkShades['500'] }};
+        --color-primary-600: {{ $darkShades['600'] }};
+        --color-primary-700: {{ $darkShades['700'] }};
+        --color-primary-800: {{ $darkShades['800'] }};
+        --color-primary-900: {{ $darkShades['900'] }};
 
         /* Neutral Colors (Dark) */
         --color-neutral: {{ $t('dark-neutral', 'hsl(34, 8%, 18%)') }};

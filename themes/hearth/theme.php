@@ -5,7 +5,7 @@ return [
     'name' => 'Hearth',
     'author' => 'Blamdom',
     'url' => 'https://blamdom.com',
-    'version' => '1.0.11',
+    'version' => '1.0.13',
     'paymenter' => '>=1.6',
 
     /*
